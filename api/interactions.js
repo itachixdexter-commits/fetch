@@ -81,10 +81,19 @@ export default async function handler(req, res) {
   const signature = req.headers["x-signature-ed25519"];
   const timestamp = req.headers["x-signature-timestamp"];
   const valid = signature && timestamp && verifyKey(
-    raw, signature, timestamp, process.env.DISCORD_PUBLIC_KEY
-  );
-  if (!valid) return send(res, 401, { error: "Invalid request signature" });
+  raw,
+  signature,
+  timestamp,
+  process.env.DISCORD_PUBLIC_KEY
+);
 
+console.log("Signature check:", Boolean(valid));
+console.log("Request type:", interactionType(raw));
+
+if (!valid) {
+  console.log("Invalid Discord signature");
+  return send(res, 401, { error: "Invalid request signature" });
+}
   let interaction;
   try { interaction = JSON.parse(raw.toString("utf8")); }
   catch { return send(res, 400, { error: "Invalid JSON" }); }
