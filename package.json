@@ -1,0 +1,15 @@
+{
+  "name": "ziko-script-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "register": "node register-commands.js"
+  },
+  "dependencies": {
+    "discord-interactions": "^4.3.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
